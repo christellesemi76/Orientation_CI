@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Orientation CI — Trouve ta filière</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: #EFE7D6;
+  --paper-2: #E7DCC5;
+  --card: #FBF7EC;
+  --ink: #1B2A41;
+  --ink-soft: #56607A;
+  --ink-faint: #8A93A8;
+  --line: rgba(27,42,65,0.16);
+  --line-strong: rgba(27,42,65,0.3);
+  --terre: #B85C2E;
+  --terre-dark: #954a24;
+  --forest: #1F6F4A;
+  --forest-bg: #E4EEE6;
+  --amber: #B4791A;
+  --amber-bg: #F3E7CC;
+  --redink: #9B3B34;
+  --redink-bg: #F1E0DD;
+  --blue: #2C5C8F;
+  --blue-bg: #DEE7F0;
+  --radius: 4px;
+  --shadow: 0 1px 0 rgba(27,42,65,0.05), 0 8px 24px -12px rgba(27,42,65,0.25);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0px, transparent 34px, var(--line) 35px),
+    var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums;}
+.wrap{max-width:920px; margin:0 auto; padding:28px 20px 90px;}
+@media (max-width:640px){ .wrap{padding:18px 14px 70px;} }
+
+/* ---------- HEADER / LETTERHEAD ---------- */
+.letterhead{
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.letterhead::before{
+  content:"";
+  position:absolute; left:0; top:0; bottom:0; width:7px;
+  background: repeating-linear-gradient(180deg, var(--terre) 0 10px, var(--forest) 10px 20px);
+}
+.lh-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; padding-left:8px;}
+.lh-eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-soft);
+  border:1px solid var(--line-strong);
+  padding:4px 9px; border-radius:2px; display:inline-block;
+}
+h1{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:clamp(28px, 5vw, 42px);
+  line-height:1.05;
+  margin:10px 0 6px;
+  letter-spacing:-0.01em;
+  padding-left:8px;
+}
+.subtitle{
+  color:var(--ink-soft);
+  font-size:15.5px;
+  max-width:56ch;
+  margin:0 0 4px;
+  padding-left:8px;
+}
+.stat-strip{
+  display:flex; gap:0; margin-top:18px; padding-left:8px;
+  border-top:1px dashed var(--line-strong);
+  flex-wrap:wrap;
+}
+.stat{
+  flex:1; min-width:120px;
+  padding:12px 16px 2px 0;
+  border-right:1px dashed var(--line-strong);
+}
+.stat:last-child{border-right:none;}
+.stat b{
+  display:block; font-family:'Fraunces', serif; font-size:22px; color:var(--terre-dark);
+}
+.stat span{font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em;}
+.disclaimer{
+  margin-top:16px; padding-left:8px;
+  font-size:12.5px; color:var(--ink-soft); border-top:1px dashed var(--line-strong); padding-top:10px;
+}
+
+/* ---------- WIZARD CARD ---------- */
+.notebook{
+  margin-top:22px;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.ticket-row{
+  display:flex; border-bottom:1px solid var(--line-strong);
+  background:var(--paper-2);
+}
+.ticket{
+  flex:1; text-align:center; padding:11px 6px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-faint);
+  border-right:1px dashed var(--line-strong);
+  position:relative;
+}
+.ticket:last-child{border-right:none;}
+.ticket.active{color:var(--ink); font-weight:600; background:var(--card);}
+.ticket.done{color:var(--forest);}
+.ticket b{display:block; font-size:14px; font-family:'Fraunces',serif; font-weight:600; margin-bottom:1px;}
+
+.step{padding:26px 26px 22px;}
+@media (max-width:640px){ .step{padding:18px 16px 16px;} }
+.step h2{
+  font-family:'Fraunces', serif; font-size:22px; font-weight:600; margin:0 0 4px;
+}
+.step p.hint{color:var(--ink-soft); font-size:13.5px; margin:0 0 20px;}
+
+/* serie picker */
+.serie-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
+.serie-card{
+  border:1.5px solid var(--line-strong); border-radius:var(--radius); padding:14px 14px;
+  cursor:pointer; background:var(--paper); transition:.15s;
+  display:flex; flex-direction:column; gap:2px;
+}
+.serie-card:hover{border-color:var(--terre); background:var(--card);}
+.serie-card.selected{border-color:var(--terre); background:#FBEFE5; box-shadow:inset 0 0 0 1.5px var(--terre);}
+.serie-card .code{font-family:'Fraunces',serif; font-weight:700; font-size:19px; color:var(--terre-dark);}
+.serie-card .lbl{font-size:12.5px; color:var(--ink-soft);}
+
+/* moyennes table */
+.table-wrap{overflow-x:auto; border:1px solid var(--line-strong); border-radius:var(--radius);}
+table.grades{width:100%; border-collapse:collapse; min-width:480px;}
+table.grades th, table.grades td{
+  border-bottom:1px solid var(--line); padding:9px 10px; text-align:center;
+  font-size:14px;
+}
+table.grades thead th{
+  background:var(--paper-2); font-family:'IBM Plex Mono',monospace; font-size:11px;
+  text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:600;
+  border-bottom:1px solid var(--line-strong);
+}
+table.grades td:first-child, table.grades th:first-child{
+  text-align:left; padding-left:14px; font-weight:500; white-space:nowrap;
+}
+table.grades tbody tr:last-child td{border-bottom:none;}
+table.grades tbody tr:hover{background:rgba(184,92,46,0.05);}
+input.gradebox{
+  width:64px; text-align:center; padding:7px 4px;
+  border:1px solid var(--line-strong); border-radius:3px;
+  font-family:'IBM Plex Mono',monospace; font-size:14px; background:#fff;
+  color:var(--ink);
+}
+input.gradebox:focus{outline:2px solid var(--terre); outline-offset:1px; border-color:var(--terre);}
+input.gradebox.warn{border-color:var(--amber); background:#FFFBF0;}
+.field-note{font-size:12px; color:var(--ink-faint); margin-top:10px;}
+
+/* nav buttons */
+.step-nav{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 26px 22px; border-top:1px dashed var(--line-strong);
+  gap:10px; flex-wrap:wrap;
+}
+@media (max-width:640px){.step-nav{padding:14px 16px 18px;}}
+button{
+  font-family:'IBM Plex Sans', sans-serif; font-size:14.5px; font-weight:600;
+  border-radius:3px; padding:11px 20px; cursor:pointer; border:1.5px solid transparent;
+  transition:.15s;
+}
+.btn-primary{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.btn-primary:hover{background:#0f1a29;}
+.btn-primary:disabled{background:var(--ink-faint); border-color:var(--ink-faint); cursor:not-allowed;}
+.btn-ghost{background:transparent; color:var(--ink-soft); border-color:var(--line-strong);}
+.btn-ghost:hover{border-color:var(--ink-soft); color:var(--ink);}
+.btn-small{padding:7px 12px; font-size:13px;}
+
+/* ---------- RESULTS / BULLETIN ---------- */
+.bulletin-head{
+  background:var(--card); border:1px solid var(--line-strong); border-radius:var(--radius);
+  padding:20px 24px; margin-top:22px; box-shadow:var(--shadow);
+  display:flex; gap:24px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+}
+.bh-left{flex:1; min-width:220px;}
+.bh-left .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);}
+.bh-left h3{font-family:'Fraunces',serif; font-size:24px; margin:4px 0 2px;}
+.mention-badge{
+  display:inline-block; margin-top:6px; font-family:'IBM Plex Mono',monospace; font-size:12px;
+  padding:4px 10px; border-radius:20px; font-weight:600; letter-spacing:.03em;
+}
+.stamp{
+  width:108px; height:108px; border-radius:50%; border:2.5px dashed var(--forest);
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  transform:rotate(-7deg); color:var(--forest); text-align:center; flex-shrink:0;
+}
+.stamp .num{font-family:'Fraunces',serif; font-weight:700; font-size:26px; line-height:1;}
+.stamp .lbl{font-size:9px; text-transform:uppercase; letter-spacing:.06em; margin-top:2px;}
+
+.mini-table{margin-top:14px; width:100%; border-collapse:collapse;}
+.mini-table th{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; color:var(--ink-soft); text-align:left; padding:4px 8px; border-bottom:1px solid var(--line-strong);}
+.mini-table td{padding:5px 8px; font-size:13px; border-bottom:1px solid var(--line);}
+
+/* filters */
+.filters{display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 6px; align-items:center;}
+.filters select{
+  font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; padding:8px 10px;
+  border:1px solid var(--line-strong); border-radius:3px; background:var(--card); color:var(--ink);
+}
+.filters .reset-link{font-size:13px; color:var(--terre-dark); cursor:pointer; text-decoration:underline; background:none; border:none; font-weight:600; padding:8px 4px;}
+
+.bucket-title{
+  font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin:26px 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.bucket-title .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+.bucket-count{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); font-weight:400;}
+
+.fcard{
+  background:var(--card); border:1px solid var(--line-strong); border-radius:var(--radius);
+  padding:16px 18px; margin-bottom:10px; box-shadow:var(--shadow);
+  border-left:5px solid var(--ink-faint);
+}
+.fcard.tone-forest{border-left-color:var(--forest);}
+.fcard.tone-blue{border-left-color:var(--blue);}
+.fcard.tone-amber{border-left-color:var(--amber);}
+.fcard.tone-red{border-left-color:var(--redink);}
+.fc-top{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-start;}
+.fc-title{font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin:0;}
+.fc-sub{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+.fc-score{
+  font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; padding:5px 10px; border-radius:20px;
+  white-space:nowrap;
+}
+.tag-row{margin-top:9px; display:flex; gap:6px; flex-wrap:wrap;}
+.tag{
+  font-size:11px; font-family:'IBM Plex Mono',monospace; padding:3px 8px; border-radius:2px;
+  background:var(--paper-2); color:var(--ink-soft); border:1px solid var(--line);
+}
+.fc-detail{margin-top:11px; padding-top:11px; border-top:1px dashed var(--line-strong);}
+.fc-detail summary{cursor:pointer; font-size:12.5px; color:var(--terre-dark); font-weight:600; list-style:none;}
+.fc-detail summary::-webkit-details-marker{display:none;}
+.fc-detail summary::before{content:"▸ "; }
+.fc-detail[open] summary::before{content:"▾ ";}
+.fc-detail-body{padding-top:10px; font-size:13.5px;}
+.fc-detail-body .deb{color:var(--ink-soft); margin-bottom:8px;}
+.match-row{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12.5px; padding:3px 0; border-bottom:1px dotted var(--line);}
+.match-row span.ok{color:var(--forest); font-weight:600;}
+.match-row span.mid{color:var(--amber); font-weight:600;}
+.match-row span.low{color:var(--redink); font-weight:600;}
+
+.empty-note{
+  text-align:center; padding:34px 20px; color:var(--ink-soft); font-size:14px;
+  border:1px dashed var(--line-strong); border-radius:var(--radius); margin-top:16px;
+}
+.restart-bar{text-align:center; margin-top:30px;}
+footer.note{margin-top:34px; text-align:center; font-size:12px; color:var(--ink-faint);}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="letterhead">
+    <div class="lh-top">
+      <div>
+        <span class="lh-eyebrow">Orientation post-BAC · Côte d'Ivoire</span>
+      </div>
+    </div>
+    <h1>Mon Orientation CI</h1>
+    <p class="subtitle">Entre tes moyennes depuis la Seconde et découvre les filières et universités ivoiriennes les plus compatibles avec ton profil scolaire.</p>
+    <div class="stat-strip">
+      <div class="stat"><b id="statFilieres">—</b><span>Filières référencées</span></div>
+      <div class="stat"><b id="statEtabs">—</b><span>Établissements</span></div>
+      <div class="stat"><b>6</b><span>Séries de BAC couvertes</span></div>
+    </div>
+    <p class="disclaimer">⚠️ Les seuils utilisés ici sont des <strong>estimations indicatives</strong> construites à partir d'informations publiques, pas des barres officielles. L'orientation réelle dépend chaque année du MESRS, des quotas et de ton dossier complet — vérifie toujours la décision officielle après le BAC.</p>
+  </div>
+
+  <div class="notebook">
+    <div class="ticket-row" id="ticketRow">
+      <div class="ticket" data-step="1"><b>1</b>Série</div>
+      <div class="ticket" data-step="2"><b>2</b>Moyennes générales</div>
+      <div class="ticket" data-step="3"><b>3</b>Matières clés</div>
+      <div class="ticket" data-step="4"><b>4</b>Résultats</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step" id="step1">
+      <h2>Quelle est ta série de BAC ?</h2>
+      <p class="hint">Choisis la série que tu prépares (ou que tu as obtenue) — cela détermine les filières auxquelles tu peux prétendre.</p>
+      <div class="serie-grid" id="serieGrid"></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step hidden" id="step2">
+      <h2>Tes moyennes générales annuelles</h2>
+      <p class="hint">La moyenne générale de chaque année, sur 20. La Terminale compte davantage dans le calcul — remplis au moins celle-ci.</p>
+      <div class="table-wrap">
+        <table class="grades">
+          <thead><tr><th>Année</th><th>Moyenne générale / 20</th></tr></thead>
+          <tbody>
+            <tr><td>Seconde</td><td><input class="gradebox" type="number" min="0" max="20" step="0.01" id="gen_sec" placeholder="–"></td></tr>
+            <tr><td>Première</td><td><input class="gradebox" type="number" min="0" max="20" step="0.01" id="gen_pre" placeholder="–"></td></tr>
+            <tr><td>Terminale <span class="mono" style="color:var(--terre-dark)">*</span></td><td><input class="gradebox" type="number" min="0" max="20" step="0.01" id="gen_term" placeholder="–"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">* Champ recommandé pour un résultat fiable. Les années manquantes sont simplement exclues du calcul pondéré.</p>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step hidden" id="step3">
+      <h2>Tes moyennes dans les matières clés</h2>
+      <p class="hint" id="step3hint">Ces matières comptent le plus pour les filières correspondant à ta série. Remplis ce dont tu te souviens, année par année.</p>
+      <div class="table-wrap">
+        <table class="grades" id="matTable">
+          <thead><tr><th>Matière</th><th>Seconde</th><th>Première</th><th>Terminale</th></tr></thead>
+          <tbody id="matTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STEP 4 will be rendered as separate section below -->
+
+    <div class="step-nav" id="stepNav">
+      <button class="btn-ghost" id="btnPrev">← Précédent</button>
+      <button class="btn-primary" id="btnNext">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div id="resultsSection" class="hidden">
+    <div class="bulletin-head">
+      <div class="bh-left">
+        <span class="eyebrow">Ton bulletin de compatibilité</span>
+        <h3 id="bhSerie">Série —</h3>
+        <span class="mention-badge" id="bhMention">—</span>
+        <table class="mini-table" id="bhMatTable"></table>
+      </div>
+      <div class="stamp" id="bhStamp">
+        <span class="num" id="bhAvg">—</span>
+        <span class="lbl">moy. pondérée</span>
+      </div>
+    </div>
+
+    <div class="filters">
+      <select id="filterDomaine"></select>
+      <select id="filterVille"></select>
+      <select id="filterType"></select>
+      <button class="reset-link" id="resetFilters">Réinitialiser les filtres</button>
+    </div>
+
+    <div id="bucketsWrap"></div>
+    <div class="empty-note hidden" id="emptyNote">Aucune filière ne correspond à ces filtres pour ta série de BAC. Essaie de réinitialiser les filtres.</div>
+
+    <div class="restart-bar">
+      <button class="btn-ghost" id="btnRestart">↺ Recommencer avec un autre profil</button>
+    </div>
+  </div>
+
+  <footer class="note">Mon Orientation CI — outil d'aide à la décision, à titre indicatif uniquement.</footer>
+</div>
+
+<script>
+/* ===================== DONNÉES ===================== */
+const SERIES = [
+  {code:'A',  label:"Littéraire", sub:"A1 / A2 — Lettres, Langues, Philo"},
+  {code:'C',  label:"Scientifique", sub:"C — Maths-Physique"},
+  {code:'D',  label:"Scientifique", sub:"D — Maths-SVT"},
+  {code:'G1', label:"Gestion administrative", sub:"G1 — Secrétariat, Administration"},
+  {code:'G2', label:"Gestion comptable", sub:"G2 — Comptabilité, Finance"},
+  {code:'G3', label:"Commerce", sub:"G3 — Action commerciale, Vente"},
+];
+
+const MATIERE_LABELS = {
+  maths:'Mathématiques', pc:'Physique-Chimie', svt:'SVT', francais:'Français',
+  philo:'Philosophie', hg:'Histoire-Géographie', anglais:'Anglais',
+  eco:'Économie', compta:'Comptabilité / Gestion'
+};
+
+const SERIE_MATIERES = {
+  A:  ['francais','philo','anglais','hg','maths'],
+  C:  ['maths','pc','anglais','svt','francais'],
+  D:  ['maths','pc','svt','anglais','francais'],
+  G1: ['francais','eco','compta','anglais','maths'],
+  G2: ['compta','eco','maths','francais','anglais'],
+  G3: ['eco','compta','maths','anglais','francais'],
+};
+
+// helper to build matieresCles objects from compact triplets [matiere, poids, seuil]
+function M(list){ return list.map(a=>({m:a[0], poids:a[1], seuil:a[2]})); }
+
+const FRAIS_PUB = "6 000 – 150 000 FCFA/an (tarif public)";
+const FRAIS_CONCOURS = "Frais de concours ~20 000 FCFA · scolarité prise en charge / bourse";
+const FRAIS_PRIVE = "400 000 – 1 500 000 FCFA/an (tarif privé, variable)";
+
+const FILIERES = [
+  // ---------- UFHB (Abidjan-Cocody) ----------
+  {id:'f01', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Santé', nom:'Médecine', series:['C','D'], moyenneMin:14, mat:M([['pc',3,14],['svt',3,14],['maths',2,13]]), select:'Sélection sur dossier académique', deb:'Médecine générale, spécialités, recherche biomédicale.', frais:FRAIS_PUB},
+  {id:'f02', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Santé', nom:'Pharmacie', series:['C','D'], moyenneMin:13, mat:M([['pc',3,13],['svt',3,13],['maths',1,11]]), select:'Sélection sur dossier académique', deb:'Officine, industrie pharmaceutique, biologie médicale.', frais:FRAIS_PUB},
+  {id:'f03', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Santé', nom:'Odonto-Stomatologie', series:['C','D'], moyenneMin:13, mat:M([['pc',3,13],['svt',3,13],['maths',1,11]]), select:'Sélection sur dossier académique', deb:'Chirurgie dentaire, santé bucco-dentaire publique et privée.', frais:FRAIS_PUB},
+  {id:'f04', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Droit', nom:'Droit (privé, public, international)', series:['A','C','D','G1','G2','G3'], moyenneMin:11, mat:M([['francais',3,12],['hg',2,11],['philo',2,11]]), select:'Orientation MESRS', deb:'Magistrature, barreau, juriste d\'entreprise, diplomatie.', frais:FRAIS_PUB},
+  {id:'f05', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Économie & Gestion', nom:'Sciences Économiques et Gestion', series:['C','D','G1','G2','G3'], moyenneMin:11, mat:M([['maths',3,12],['eco',2,11],['francais',1,10]]), select:'Orientation MESRS', deb:'Banque, finance, analyse économique, gestion d\'entreprise.', frais:FRAIS_PUB},
+  {id:'f06', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Sciences & Technologies', nom:'Sciences et Technologies (Maths-Physique)', series:['C','D'], moyenneMin:12, mat:M([['maths',3,13],['pc',3,13]]), select:'Orientation MESRS', deb:'Recherche, enseignement scientifique, ingénierie.', frais:FRAIS_PUB},
+  {id:'f07', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Sciences & Technologies', nom:'Biosciences', series:['D'], moyenneMin:11, mat:M([['svt',3,12],['pc',2,11]]), select:'Orientation MESRS', deb:'Biologie appliquée, agroalimentaire, laboratoires.', frais:FRAIS_PUB},
+  {id:'f08', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Sciences & Technologies', nom:'Sciences de la Terre', series:['C','D'], moyenneMin:11, mat:M([['pc',2,11],['svt',2,11],['maths',2,11]]), select:'Orientation MESRS', deb:'Géologie, mines, pétrole, environnement.', frais:FRAIS_PUB},
+  {id:'f09', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Lettres, Arts et Communication', series:['A','G1'], moyenneMin:10, mat:M([['francais',3,11],['philo',2,10]]), select:'Orientation MESRS', deb:'Journalisme, édition, communication, médias.', frais:FRAIS_PUB},
+  {id:'f10', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Langues (anglais, allemand, espagnol, portugais)', series:['A'], moyenneMin:10, mat:M([['anglais',3,11],['francais',2,10]]), select:'Orientation MESRS', deb:'Traduction, enseignement, tourisme, relations internationales.', frais:FRAIS_PUB},
+  {id:'f11', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Informatique & Numérique', nom:'Mathématiques-Informatique', series:['C','D'], moyenneMin:12, mat:M([['maths',4,13]]), select:'Orientation MESRS', deb:'Développement logiciel, data, enseignement des maths.', frais:FRAIS_PUB},
+  {id:'f12', univ:'Université Félix Houphouët-Boigny (UFHB)', ville:'Abidjan (Cocody)', type:'Université publique', domaine:'Droit', nom:'Criminologie', series:['A','C','D','G1','G2','G3'], moyenneMin:12, mat:M([['francais',2,11],['hg',2,11],['philo',1,10]]), select:'Orientation MESRS', deb:'Police scientifique, sécurité, administration pénitentiaire.', frais:FRAIS_PUB},
+
+  // ---------- UAO (Bouaké) ----------
+  {id:'f13', univ:'Université Alassane Ouattara (UAO)', ville:'Bouaké', type:'Université publique', domaine:'Droit', nom:'Droit (privé, public, sciences criminelles)', series:['A','C','D','G1','G2','G3'], moyenneMin:10, mat:M([['francais',3,11],['hg',2,10]]), select:'Orientation MESRS', deb:'Magistrature, barreau, administration territoriale.', frais:FRAIS_PUB},
+  {id:'f14', univ:'Université Alassane Ouattara (UAO)', ville:'Bouaké', type:'Université publique', domaine:'Économie & Gestion', nom:'Sciences Économiques et Gestion', series:['C','D','G1','G2','G3'], moyenneMin:10, mat:M([['maths',3,11],['eco',2,10]]), select:'Orientation MESRS', deb:'Gestion, banque, comptabilité, développement local.', frais:FRAIS_PUB},
+  {id:'f15', univ:'Université Alassane Ouattara (UAO)', ville:'Bouaké', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Communication et Sciences de l\'Information', series:['A','G1'], moyenneMin:10, mat:M([['francais',3,11],['anglais',1,10]]), select:'Orientation MESRS', deb:'Journalisme, communication institutionnelle, médias.', frais:FRAIS_PUB},
+  {id:'f16', univ:'Université Alassane Ouattara (UAO)', ville:'Bouaké', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Sciences Sociales (sociologie, psychologie, anthropologie)', series:['A','D'], moyenneMin:10, mat:M([['francais',2,10],['svt',1,10],['philo',2,10]]), select:'Orientation MESRS', deb:'Travail social, ressources humaines, recherche sociale.', frais:FRAIS_PUB},
+  {id:'f17', univ:'Université Alassane Ouattara (UAO)', ville:'Bouaké', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Lettres et Langues', series:['A'], moyenneMin:10, mat:M([['francais',3,11],['anglais',2,10]]), select:'Orientation MESRS', deb:'Enseignement, traduction, édition.', frais:FRAIS_PUB},
+
+  // ---------- UNA (Abobo-Adjamé) ----------
+  {id:'f18', univ:'Université Nangui Abrogoua (UNA)', ville:'Abidjan (Abobo-Adjamé)', type:'Université publique', domaine:'Sciences & Technologies', nom:'Sciences de la Nature (biologie, biochimie)', series:['D'], moyenneMin:11, mat:M([['svt',3,12],['pc',2,11]]), select:'Orientation MESRS', deb:'Laboratoires, agroalimentaire, biotechnologies.', frais:FRAIS_PUB},
+  {id:'f19', univ:'Université Nangui Abrogoua (UNA)', ville:'Abidjan (Abobo-Adjamé)', type:'Université publique', domaine:'Sciences & Technologies', nom:'Sciences Fondamentales et Appliquées (chimie, physique, maths)', series:['C','D'], moyenneMin:12, mat:M([['pc',3,12],['maths',3,12]]), select:'Orientation MESRS', deb:'Industrie, recherche, enseignement scientifique.', frais:FRAIS_PUB},
+  {id:'f20', univ:'Université Nangui Abrogoua (UNA)', ville:'Abidjan (Abobo-Adjamé)', type:'Université publique', domaine:'Agronomie & Environnement', nom:'Agronomie et Sciences Agricoles', series:['C','D'], moyenneMin:11, mat:M([['svt',2,11],['pc',2,11],['maths',1,10]]), select:'Orientation MESRS', deb:'Agro-industrie, développement rural, agronomie.', frais:FRAIS_PUB},
+  {id:'f21', univ:'Université Nangui Abrogoua (UNA)', ville:'Abidjan (Abobo-Adjamé)', type:'Université publique', domaine:'Sciences & Technologies', nom:'Biotechnologies', series:['D'], moyenneMin:12, mat:M([['svt',3,13],['pc',2,12]]), select:'Orientation MESRS', deb:'Recherche biomédicale, industrie pharmaceutique.', frais:FRAIS_PUB},
+  {id:'f22', univ:'Université Nangui Abrogoua (UNA)', ville:'Abidjan (Abobo-Adjamé)', type:'Université publique', domaine:'Agronomie & Environnement', nom:'Sciences de l\'Environnement', series:['C','D'], moyenneMin:11, mat:M([['svt',2,11],['pc',2,11]]), select:'Orientation MESRS', deb:'Gestion environnementale, ONG, bureaux d\'études.', frais:FRAIS_PUB},
+  {id:'f23', univ:'Université Nangui Abrogoua (UNA)', ville:'Abidjan (Abobo-Adjamé)', type:'Université publique', domaine:'Ingénierie', nom:'Génie Civil', series:['C','D'], moyenneMin:12, mat:M([['maths',3,13],['pc',3,13]]), select:'Orientation MESRS', deb:'BTP, bureaux d\'études, construction.', frais:FRAIS_PUB},
+
+  // ---------- UPGC (Korhogo) ----------
+  {id:'f24', univ:'Université Peleforo Gon Coulibaly (UPGC)', ville:'Korhogo', type:'Université publique', domaine:'Santé', nom:'Sciences de la Santé (paramédical, santé publique)', series:['C','D'], moyenneMin:11, mat:M([['svt',3,12],['pc',2,11]]), select:'Orientation MESRS', deb:'Paramédical, santé publique, hygiène communautaire.', frais:FRAIS_PUB},
+  {id:'f25', univ:'Université Peleforo Gon Coulibaly (UPGC)', ville:'Korhogo', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Sciences Sociales', series:['A','D'], moyenneMin:10, mat:M([['francais',2,10],['philo',2,10]]), select:'Orientation MESRS', deb:'Travail social, collectivités locales.', frais:FRAIS_PUB},
+  {id:'f26', univ:'Université Peleforo Gon Coulibaly (UPGC)', ville:'Korhogo', type:'Université publique', domaine:'Agronomie & Environnement', nom:'Sciences Agronomiques (agriculture de précision)', series:['C','D'], moyenneMin:10, mat:M([['svt',2,11],['maths',1,10]]), select:'Orientation MESRS', deb:'Agrobusiness, coton, anacarde, mangue.', frais:FRAIS_PUB},
+  {id:'f27', univ:'Université Peleforo Gon Coulibaly (UPGC)', ville:'Korhogo', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Lettres et Langues', series:['A'], moyenneMin:10, mat:M([['francais',3,10],['anglais',2,10]]), select:'Orientation MESRS', deb:'Enseignement, traduction.', frais:FRAIS_PUB},
+
+  // ---------- UJLoG (Daloa) ----------
+  {id:'f28', univ:'Université Jean Lorougnon Guédé (UJLoG)', ville:'Daloa', type:'Université publique', domaine:'Agronomie & Environnement', nom:'Agroforesterie', series:['C','D'], moyenneMin:10, mat:M([['svt',3,11],['pc',2,10]]), select:'Orientation MESRS', deb:'Filières cacao/café, coopératives, ONG environnementales.', frais:FRAIS_PUB},
+  {id:'f29', univ:'Université Jean Lorougnon Guédé (UJLoG)', ville:'Daloa', type:'Université publique', domaine:'Agronomie & Environnement', nom:'Sciences de l\'Environnement', series:['C','D'], moyenneMin:10, mat:M([['svt',2,10],['pc',2,10]]), select:'Orientation MESRS', deb:'Développement durable, gestion des ressources naturelles.', frais:FRAIS_PUB},
+  {id:'f30', univ:'Université Jean Lorougnon Guédé (UJLoG)', ville:'Daloa', type:'Université publique', domaine:'Sciences & Technologies', nom:'Sciences Fondamentales', series:['C','D'], moyenneMin:10, mat:M([['maths',2,10],['pc',2,10]]), select:'Orientation MESRS', deb:'Enseignement, poursuite en master scientifique.', frais:FRAIS_PUB},
+  {id:'f31', univ:'Université Jean Lorougnon Guédé (UJLoG)', ville:'Daloa', type:'Université publique', domaine:'Lettres & Sciences Humaines', nom:'Sciences Sociales', series:['A'], moyenneMin:10, mat:M([['francais',2,10],['hg',2,10]]), select:'Orientation MESRS', deb:'Développement communautaire, ONG.', frais:FRAIS_PUB},
+
+  // ---------- UMan (Man) ----------
+  {id:'f32', univ:'Université de Man', ville:'Man', type:'Université publique', domaine:'Droit', nom:'Droit et Sciences Politiques', series:['A','C','D','G1','G2','G3'], moyenneMin:10, mat:M([['francais',2,10],['hg',2,10]]), select:'Orientation MESRS', deb:'Administration territoriale, collectivités locales.', frais:FRAIS_PUB},
+  {id:'f33', univ:'Université de Man', ville:'Man', type:'Université publique', domaine:'Économie & Gestion', nom:'Gestion des Entreprises', series:['G1','G2','G3','C','D'], moyenneMin:10, mat:M([['maths',2,10],['eco',2,10]]), select:'Orientation MESRS', deb:'PME locales, comptabilité, gestion.', frais:FRAIS_PUB},
+  {id:'f34', univ:'Université de Man', ville:'Man', type:'Université publique', domaine:'Sciences & Technologies', nom:'Sciences et Technologies (tronc commun)', series:['C','D'], moyenneMin:10, mat:M([['maths',2,10],['pc',2,10]]), select:'Orientation MESRS', deb:'Poursuite d\'études scientifiques, enseignement.', frais:FRAIS_PUB},
+
+  // ---------- USP (San-Pedro) ----------
+  {id:'f35', univ:'Université de San-Pedro (USP)', ville:'San-Pedro', type:'Université publique', domaine:'Économie & Gestion', nom:'Logistique et Transport Portuaire', series:['G1','G2','G3','C','D'], moyenneMin:10, mat:M([['maths',2,10],['eco',2,10]]), select:'Orientation MESRS', deb:'Port autonome, transit, chaîne logistique.', frais:FRAIS_PUB},
+  {id:'f36', univ:'Université de San-Pedro (USP)', ville:'San-Pedro', type:'Université publique', domaine:'Économie & Gestion', nom:'Commerce International', series:['G2','G3','C','D'], moyenneMin:10, mat:M([['eco',3,10],['anglais',2,10]]), select:'Orientation MESRS', deb:'Import-export, négoce international, douane.', frais:FRAIS_PUB},
+  {id:'f37', univ:'Université de San-Pedro (USP)', ville:'San-Pedro', type:'Université publique', domaine:'Agronomie & Environnement', nom:'Agrobusiness (cacao, hévéa)', series:['C','D','G2'], moyenneMin:10, mat:M([['svt',2,10],['eco',2,10]]), select:'Orientation MESRS', deb:'Filières export cacao/hévéa, coopératives agricoles.', frais:FRAIS_PUB},
+
+  // ---------- UVCI (100% en ligne) ----------
+  {id:'f38', univ:'Université Virtuelle de Côte d\'Ivoire (UVCI)', ville:'100% en ligne', type:'Université en ligne', domaine:'Informatique & Numérique', nom:'Informatique', series:['C','D'], moyenneMin:11, mat:M([['maths',3,12]]), select:'Orientation MESRS', deb:'Développement logiciel, systèmes, support technique.', frais:"Frais réduits, pas de frais de logement/transport"},
+  {id:'f39', univ:'Université Virtuelle de Côte d\'Ivoire (UVCI)', ville:'100% en ligne', type:'Université en ligne', domaine:'Informatique & Numérique', nom:'Communication Digitale', series:['A','G1','C','D'], moyenneMin:10, mat:M([['francais',2,10],['anglais',2,10]]), select:'Orientation MESRS', deb:'Community management, marketing digital.', frais:"Frais réduits, pas de frais de logement/transport"},
+  {id:'f40', univ:'Université Virtuelle de Côte d\'Ivoire (UVCI)', ville:'100% en ligne', type:'Université en ligne', domaine:'Informatique & Numérique', nom:'Multimédia', series:['A','C','D'], moyenneMin:10, mat:M([['francais',2,10],['maths',1,10]]), select:'Orientation MESRS', deb:'Production audiovisuelle, design numérique.', frais:"Frais réduits, pas de frais de logement/transport"},
+  {id:'f41', univ:'Université Virtuelle de Côte d\'Ivoire (UVCI)', ville:'100% en ligne', type:'Université en ligne', domaine:'Informatique & Numérique', nom:'Réseaux et Sécurité', series:['C','D'], moyenneMin:11, mat:M([['maths',3,11]]), select:'Orientation MESRS', deb:'Administration réseau, cybersécurité.', frais:"Frais réduits, pas de frais de logement/transport"},
+  {id:'f42', univ:'Université Virtuelle de Côte d\'Ivoire (UVCI)', ville:'100% en ligne', type:'Université en ligne', domaine:'Informatique & Numérique', nom:'Développement Web et Mobile', series:['C','D'], moyenneMin:11, mat:M([['maths',3,12]]), select:'Orientation MESRS', deb:'Développeur web/mobile, freelance tech.', frais:"Frais réduits, pas de frais de logement/transport"},
+  {id:'f43', univ:'Université Virtuelle de Côte d\'Ivoire (UVCI)', ville:'100% en ligne', type:'Université en ligne', domaine:'Informatique & Numérique', nom:'Gestion Appliquée au Numérique', series:['G1','G2','G3','C','D'], moyenneMin:10, mat:M([['eco',2,10],['maths',2,10]]), select:'Orientation MESRS', deb:'Gestion de projets numériques, e-commerce.', frais:"Frais réduits, pas de frais de logement/transport"},
+
+  // ---------- INP-HB (Yamoussoukro) - concours ----------
+  {id:'f44', univ:'INP-HB Yamoussoukro', ville:'Yamoussoukro', type:'Grande école publique', domaine:'Ingénierie', nom:'Génie Civil (ESTP)', series:['C','D'], moyenneMin:14, mat:M([['maths',3,15],['pc',3,14]]), select:'Concours', deb:'BTP, travaux publics, bureaux d\'études.', frais:FRAIS_CONCOURS},
+  {id:'f45', univ:'INP-HB Yamoussoukro', ville:'Yamoussoukro', type:'Grande école publique', domaine:'Ingénierie', nom:'Génie Industriel / Mines-Géologie', series:['C','D'], moyenneMin:14, mat:M([['maths',3,14],['pc',3,14]]), select:'Concours', deb:'Industrie, exploitation minière, pétrole.', frais:FRAIS_CONCOURS},
+  {id:'f46', univ:'INP-HB Yamoussoukro', ville:'Yamoussoukro', type:'Grande école publique', domaine:'Agronomie & Environnement', nom:'Agroéconomie (ESA)', series:['C','D'], moyenneMin:13, mat:M([['svt',2,13],['maths',2,13]]), select:'Concours', deb:'Agro-industrie, gestion de projets agricoles.', frais:FRAIS_CONCOURS},
+  {id:'f47', univ:'INP-HB Yamoussoukro', ville:'Yamoussoukro', type:'Grande école publique', domaine:'Économie & Gestion', nom:'Administration et Gestion des Entreprises (ESCAE)', series:['C','D','G1','G2','G3'], moyenneMin:13, mat:M([['maths',2,13],['eco',2,13],['francais',1,12]]), select:'Concours', deb:'Cadres de gestion, banque, grandes entreprises.', frais:FRAIS_CONCOURS},
+  {id:'f48', univ:'INP-HB Yamoussoukro', ville:'Yamoussoukro', type:'Grande école publique', domaine:'Informatique & Numérique', nom:'Informatique (ESI)', series:['C','D'], moyenneMin:14, mat:M([['maths',4,15]]), select:'Concours', deb:'Ingénierie logicielle, systèmes d\'information.', frais:FRAIS_CONCOURS},
+
+  // ---------- ESATIC (Abidjan) - concours ----------
+  {id:'f49', univ:'ESATIC', ville:'Abidjan', type:'Grande école publique', domaine:'Informatique & Numérique', nom:'Télécommunications et Réseaux', series:['C','D'], moyenneMin:12, mat:M([['maths',3,13],['pc',2,12]]), select:'Concours', deb:'Opérateurs télécoms, ingénierie réseaux.', frais:FRAIS_CONCOURS},
+  {id:'f50', univ:'ESATIC', ville:'Abidjan', type:'Grande école publique', domaine:'Informatique & Numérique', nom:'Génie Informatique', series:['C','D'], moyenneMin:12, mat:M([['maths',4,13]]), select:'Concours', deb:'Développement logiciel, systèmes embarqués.', frais:FRAIS_CONCOURS},
+  {id:'f51', univ:'ESATIC', ville:'Abidjan', type:'Grande école publique', domaine:'Informatique & Numérique', nom:'Systèmes d\'Information', series:['C','D','G2'], moyenneMin:11, mat:M([['maths',3,12]]), select:'Concours', deb:'DSI, gestion de systèmes d\'information d\'entreprise.', frais:FRAIS_CONCOURS},
+
+  // ---------- ENSEA (Abidjan) - concours ----------
+  {id:'f52', univ:'ENSEA', ville:'Abidjan', type:'Grande école publique', domaine:'Économie & Gestion', nom:'Ingénieur Statisticien Économiste', series:['C','D'], moyenneMin:14, mat:M([['maths',4,15]]), select:'Concours', deb:'Instituts de statistique, banques centrales, organismes internationaux.', frais:FRAIS_CONCOURS},
+  {id:'f53', univ:'ENSEA', ville:'Abidjan', type:'Grande école publique', domaine:'Économie & Gestion', nom:'Analyste Statisticien', series:['C','D'], moyenneMin:13, mat:M([['maths',4,14]]), select:'Concours', deb:'Études statistiques, data analyse, ministères.', frais:FRAIS_CONCOURS},
+
+  // ---------- ENA (Abidjan) - concours ----------
+  {id:'f54', univ:'École Nationale d\'Administration (ENA)', ville:'Abidjan', type:'Grande école publique', domaine:'Administration publique', nom:'Administration Générale (Cycle moyen)', series:['A','C','D','G1'], moyenneMin:12, mat:M([['francais',2,12],['hg',2,12],['philo',1,11]]), select:'Concours', deb:'Administration publique, préfectorale, diplomatie.', frais:FRAIS_CONCOURS},
+  {id:'f55', univ:'École Nationale d\'Administration (ENA)', ville:'Abidjan', type:'Grande école publique', domaine:'Administration publique', nom:'Douanes / Impôts / Trésor (Cycle moyen)', series:['C','D','G2','G1'], moyenneMin:12, mat:M([['maths',2,12],['eco',2,12],['francais',1,11]]), select:'Concours', deb:'Douanes, Direction Générale des Impôts, Trésor Public.', frais:FRAIS_CONCOURS},
+
+  // ---------- INSAAC (Abidjan) ----------
+  {id:'f56', univ:'INSAAC', ville:'Abidjan', type:'Grande école publique', domaine:'Arts', nom:'Arts Plastiques', series:['A','C','D','G1','G2','G3'], moyenneMin:9, mat:M([['francais',1,10],['philo',1,10]]), select:'Sélection sur dossier + test artistique', deb:'Arts visuels, design, scénographie.', frais:FRAIS_PUB},
+  {id:'f57', univ:'INSAAC', ville:'Abidjan', type:'Grande école publique', domaine:'Arts', nom:'Musique', series:['A','C','D','G1','G2','G3'], moyenneMin:9, mat:M([['francais',1,10]]), select:'Sélection sur dossier + test artistique', deb:'Interprétation, composition, enseignement musical.', frais:FRAIS_PUB},
+  {id:'f58', univ:'INSAAC', ville:'Abidjan', type:'Grande école publique', domaine:'Arts', nom:'Cinéma et Audiovisuel', series:['A','C','D','G1','G2','G3'], moyenneMin:9, mat:M([['francais',2,10]]), select:'Sélection sur dossier + test artistique', deb:'Réalisation, production, montage audiovisuel.', frais:FRAIS_PUB},
+
+  // ---------- Universités privées ----------
+  {id:'f59', univ:'Université Catholique de l\'Afrique de l\'Ouest (UCAO)', ville:'Abidjan', type:'Université privée', domaine:'Droit', nom:'Droit', series:['A','C','D','G1','G2','G3'], moyenneMin:10, mat:M([['francais',2,10]]), select:'Sélection sur dossier', deb:'Barreau, juriste d\'entreprise, notariat.', frais:FRAIS_PRIVE},
+  {id:'f60', univ:'Université Catholique de l\'Afrique de l\'Ouest (UCAO)', ville:'Abidjan', type:'Université privée', domaine:'Économie & Gestion', nom:'Sciences Économiques et Gestion', series:['C','D','G1','G2','G3'], moyenneMin:10, mat:M([['maths',2,10],['eco',2,10]]), select:'Sélection sur dossier', deb:'Finance, audit, gestion d\'entreprise.', frais:FRAIS_PRIVE},
+  {id:'f61', univ:'Université Catholique de l\'Afrique de l\'Ouest (UCAO)', ville:'Abidjan', type:'Université privée', domaine:'Lettres & Sciences Humaines', nom:'Communication', series:['A','G1'], moyenneMin:10, mat:M([['francais',2,10]]), select:'Sélection sur dossier', deb:'Communication d\'entreprise, relations publiques.', frais:FRAIS_PRIVE},
+  {id:'f62', univ:'Université Internationale de Grand-Bassam (UIGB)', ville:'Grand-Bassam', type:'Université privée', domaine:'Informatique & Numérique', nom:'Informatique de Gestion', series:['C','D','G2'], moyenneMin:10, mat:M([['maths',2,10]]), select:'Sélection sur dossier', deb:'Développement, gestion de bases de données.', frais:FRAIS_PRIVE},
+  {id:'f63', univ:'Université Internationale de Grand-Bassam (UIGB)', ville:'Grand-Bassam', type:'Université privée', domaine:'Économie & Gestion', nom:'Commerce International', series:['G2','G3','C','D'], moyenneMin:10, mat:M([['eco',2,10],['anglais',2,10]]), select:'Sélection sur dossier', deb:'Import-export, négociation internationale.', frais:FRAIS_PRIVE},
+];
+
+/* ===================== ÉTAT ===================== */
+let state = {
+  step: 1,
+  serie: null,
+  general: {sec:'', pre:'', term:''},
+  matieres: {}, // key -> {sec,pre,term}
+  filters: {domaine:'Tous', ville:'Toutes', type:'Tous'}
+};
+
+/* ===================== HELPERS DE CALCUL ===================== */
+function toNum(v){
+  if (v===''||v===null||v===undefined) return null;
+  const n = parseFloat(v);
+  if (isNaN(n)) return null;
+  return Math.max(0, Math.min(20, n));
+}
+function weightedAverage(sec, pre, term){
+  const items = [[toNum(sec),1],[toNum(pre),2],[toNum(term),3]];
+  let sum=0, wt=0;
+  items.forEach(([val,w])=>{ if(val!==null){ sum+=val*w; wt+=w; } });
+  if (wt===0) return null;
+  return sum/wt;
+}
+function getMention(avg){
+  if (avg===null) return {label:'—', tone:'ink-faint'};
+  if (avg>=16) return {label:'Très Bien', tone:'forest'};
+  if (avg>=14) return {label:'Bien', tone:'forest'};
+  if (avg>=12) return {label:'Assez Bien', tone:'blue'};
+  if (avg>=10) return {label:'Passable', tone:'amber'};
+  return {label:'Insuffisant', tone:'red'};
+}
+function computeStudent(){
+  const genAvg = weightedAverage(state.general.sec, state.general.pre, state.general.term);
+  const matAvg = {};
+  const keys = SERIE_MATIERES[state.serie] || [];
+  keys.forEach(k=>{
+    const rec = state.matieres[k] || {};
+    matAvg[k] = weightedAverage(rec.sec, rec.pre, rec.term);
+  });
+  return {genAvg, matAvg};
+}
+function scoreFiliere(f, student){
+  if (!f.series.includes(state.serie)) return null;
+  const genRatio = student.genAvg===null ? 0.6 : Math.min(student.genAvg / f.moyenneMin, 1.15);
+  let sumRatio=0, totalPoids=0, matched=0;
+  f.mat.forEach(mc=>{
+    const val = student.matAvg[mc.m];
+    if (val!==null && val!==undefined){
+      const ratio = Math.min(val/mc.seuil, 1.15);
+      sumRatio += ratio*mc.poids;
+      totalPoids += mc.poids;
+      matched++;
+    }
+  });
+  const matRatio = totalPoids>0 ? sumRatio/totalPoids : 0.6;
+  let score = (genRatio*0.45 + matRatio*0.55)*100;
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  return {score, matched, total:f.mat.length};
+}
+function classify(score){
+  if (score>=85) return {label:'Très favorable', tone:'forest'};
+  if (score>=65) return {label:'Favorable', tone:'blue'};
+  if (score>=45) return {label:'Possible — dossier à renforcer', tone:'amber'};
+  return {label:'Risqué', tone:'red'};
+}
+
+/* ===================== RENDU : STEP 1 (série) ===================== */
+const serieGrid = document.getElementById('serieGrid');
+SERIES.forEach(s=>{
+  const div = document.createElement('div');
+  div.className = 'serie-card';
+  div.dataset.code = s.code;
+  div.innerHTML = `<span class="code">${s.code}</span><span class="lbl">${s.label}<br>${s.sub}</span>`;
+  div.addEventListener('click', ()=>{
+    state.serie = s.code;
+    document.querySelectorAll('.serie-card').forEach(c=>c.classList.remove('selected'));
+    div.classList.add('selected');
+    updateNav();
+  });
+  serieGrid.appendChild(div);
+});
+
+/* ===================== RENDU : STEP 3 (matières) ===================== */
+function renderMatTable(){
+  const body = document.getElementById('matTableBody');
+  body.innerHTML = '';
+  const keys = SERIE_MATIERES[state.serie] || [];
+  const hint = document.getElementById('step3hint');
+  const serieObj = SERIES.find(s=>s.code===state.serie);
+  hint.textContent = serieObj ? `Matières clés pour la série ${state.serie} (${serieObj.label}). Remplis au moins la Terminale pour chacune.` : '';
+  keys.forEach(k=>{
+    if (!state.matieres[k]) state.matieres[k] = {sec:'', pre:'', term:''};
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${MATIERE_LABELS[k]}</td>
+      <td><input class="gradebox" type="number" min="0" max="20" step="0.01" data-mat="${k}" data-year="sec" value="${state.matieres[k].sec}"></td>
+      <td><input class="gradebox" type="number" min="0" max="20" step="0.01" data-mat="${k}" data-year="pre" value="${state.matieres[k].pre}"></td>
+      <td><input class="gradebox" type="number" min="0" max="20" step="0.01" data-mat="${k}" data-year="term" value="${state.matieres[k].term}"></td>
+    `;
+    body.appendChild(tr);
+  });
+  body.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const k = e.target.dataset.mat, y = e.target.dataset.year;
+      state.matieres[k][y] = e.target.value;
+    });
+  });
+}
+
+/* ===================== NAVIGATION WIZARD ===================== */
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+
+function updateTicketRow(){
+  document.querySelectorAll('.ticket').forEach(t=>{
+    const st = parseInt(t.dataset.step);
+    t.classList.toggle('active', st===state.step);
+    t.classList.toggle('done', st<state.step);
+  });
+}
+function showStep(n){
+  [1,2,3].forEach(i=>{
+    const el = document.getElementById('step'+i);
+    if (el) el.classList.toggle('hidden', i!==n);
+  });
+  const notebook = document.querySelector('.notebook');
+  const resultsSection = document.getElementById('resultsSection');
+  if (n<=3){
+    notebook.classList.remove('hidden');
+    resultsSection.classList.add('hidden');
+  }
+  updateTicketRow();
+  btnPrev.disabled = (n===1);
+  btnPrev.style.visibility = (n===1) ? 'hidden' : 'visible';
+  btnNext.textContent = (n===3) ? 'Voir mes résultats →' : 'Suivant →';
+  updateNav();
+}
+function canProceed(){
+  if (state.step===1) return !!state.serie;
+  if (state.step===2) return true; // soft
+  if (state.step===3) return true; // soft
+  return true;
+}
+function updateNav(){
+  btnNext.disabled = !canProceed();
+}
+btnPrev.addEventListener('click', ()=>{
+  if (state.step>1){ state.step--; showStep(state.step); }
+});
+btnNext.addEventListener('click', ()=>{
+  if (!canProceed()) return;
+  if (state.step===1){
+    renderMatTable();
+    state.step=2; showStep(2);
+  } else if (state.step===2){
+    state.step=3; showStep(3);
+  } else if (state.step===3){
+    renderResults();
+  }
+});
+
+// step2 inputs binding
+['sec','pre','term'].forEach(y=>{
+  const el = document.getElementById('gen_'+y);
+  el.addEventListener('input', e=>{ state.general[y] = e.target.value; });
+});
+
+/* ===================== RÉSULTATS ===================== */
+function renderResults(){
+  const student = computeStudent();
+  document.querySelector('.notebook').classList.add('hidden');
+  const rs = document.getElementById('resultsSection');
+  rs.classList.remove('hidden');
+
+  // bulletin head
+  const serieObj = SERIES.find(s=>s.code===state.serie);
+  document.getElementById('bhSerie').textContent = `Série ${state.serie} — ${serieObj ? serieObj.label : ''}`;
+  const mention = getMention(student.genAvg);
+  const badge = document.getElementById('bhMention');
+  badge.textContent = mention.label;
+  badge.style.background = toneBg(mention.tone);
+  badge.style.color = toneFg(mention.tone);
+  document.getElementById('bhAvg').textContent = student.genAvg===null ? '–' : student.genAvg.toFixed(2);
+  document.getElementById('bhStamp').style.borderColor = toneFg(mention.tone);
+  document.getElementById('bhStamp').style.color = toneFg(mention.tone);
+
+  const matBody = document.getElementById('bhMatTable');
+  let rows = `<tr><th>Matière</th><th>Moy. pondérée</th></tr>`;
+  (SERIE_MATIERES[state.serie]||[]).forEach(k=>{
+    const v = student.matAvg[k];
+    rows += `<tr><td>${MATIERE_LABELS[k]}</td><td class="mono">${v===null?'–':v.toFixed(2)}</td></tr>`;
+  });
+  matBody.innerHTML = rows;
+
+  // populate filters (once)
+  populateFilters();
+
+  // compute all scores
+  let scored = FILIERES.map(f=>{
+    const s = scoreFiliere(f, student);
+    return s ? {f, s} : null;
+  }).filter(Boolean);
+
+  renderBuckets(scored);
+}
+
+function toneBg(tone){
+  return {forest:'var(--forest-bg)', blue:'var(--blue-bg)', amber:'var(--amber-bg)', red:'var(--redink-bg)', 'ink-faint':'var(--paper-2)'}[tone] || 'var(--paper-2)';
+}
+function toneFg(tone){
+  return {forest:'var(--forest)', blue:'var(--blue)', amber:'var(--amber)', red:'var(--redink)', 'ink-faint':'var(--ink-faint)'}[tone] || 'var(--ink-faint)';
+}
+
+function populateFilters(){
+  const domaines = ['Tous', ...new Set(FILIERES.filter(f=>f.series.includes(state.serie)).map(f=>f.domaine))].sort((a,b)=> a==='Tous'?-1:b==='Tous'?1:a.localeCompare(b));
+  const villes = ['Toutes', ...new Set(FILIERES.filter(f=>f.series.includes(state.serie)).map(f=>f.ville))].sort((a,b)=> a==='Toutes'?-1:b==='Toutes'?1:a.localeCompare(b));
+  const types = ['Tous', ...new Set(FILIERES.filter(f=>f.series.includes(state.serie)).map(f=>f.type))].sort((a,b)=> a==='Tous'?-1:b==='Tous'?1:a.localeCompare(b));
+
+  fillSelect('filterDomaine', domaines, 'Domaine');
+  fillSelect('filterVille', villes, 'Ville');
+  fillSelect('filterType', types, "Type d'établissement");
+}
+function fillSelect(id, values, label){
+  const sel = document.getElementById(id);
+  sel.innerHTML = values.map(v=>`<option value="${v}">${v==='Tous'||v==='Toutes' ? label+' — '+v : v}</option>`).join('');
+}
+['filterDomaine','filterVille','filterType'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', e=>{
+    const key = id==='filterDomaine' ? 'domaine' : id==='filterVille' ? 'ville' : 'type';
+    state.filters[key] = e.target.value;
+    applyFiltersAndRender();
+  });
+});
+document.getElementById('resetFilters').addEventListener('click', ()=>{
+  state.filters = {domaine:'Tous', ville:'Toutes', type:'Tous'};
+  document.getElementById('filterDomaine').value='Tous';
+  document.getElementById('filterVille').value='Toutes';
+  document.getElementById('filterType').value='Tous';
+  applyFiltersAndRender();
+});
+let lastScored = [];
+function applyFiltersAndRender(){
+  renderBuckets(lastScored);
+}
+
+function renderBuckets(scored){
+  lastScored = scored;
+  const f = state.filters;
+  let filtered = scored.filter(({f:fil})=>{
+    if (f.domaine!=='Tous' && fil.domaine!==f.domaine) return false;
+    if (f.ville!=='Toutes' && fil.ville!==f.ville) return false;
+    if (f.type!=='Tous' && fil.type!==f.type) return false;
+    return true;
+  });
+  filtered.sort((a,b)=> b.s.score - a.s.score);
+
+  const buckets = [
+    {key:'forest', label:'Très favorable', min:85, max:101},
+    {key:'blue', label:'Favorable', min:65, max:85},
+    {key:'amber', label:'Possible — dossier à renforcer', min:45, max:65},
+    {key:'red', label:'Risqué', min:0, max:45},
+  ];
+
+  const wrap = document.getElementById('bucketsWrap');
+  wrap.innerHTML = '';
+  let totalShown = 0;
+  buckets.forEach(b=>{
+    const items = filtered.filter(x=> x.s.score>=b.min && x.s.score<b.max);
+    if (items.length===0) return;
+    totalShown += items.length;
+    const title = document.createElement('div');
+    title.className = 'bucket-title';
+    title.innerHTML = `<span class="dot" style="background:${toneFg(b.key)}"></span> ${b.label} <span class="bucket-count">(${items.length})</span>`;
+    wrap.appendChild(title);
+    items.forEach(({f:fil, s})=>{
+      wrap.appendChild(buildCard(fil, s, b.key));
+    });
+  });
+
+  document.getElementById('emptyNote').classList.toggle('hidden', totalShown>0);
+}
+
+function buildCard(fil, s, tone){
+  const card = document.createElement('div');
+  card.className = `fcard tone-${tone}`;
+  const cls = classify(s.score);
+  const matchRows = fil.mat.map(mc=>{
+    const student = computeStudent();
+    const val = student.matAvg[mc.m];
+    let cls2 = 'low', txt='non renseigné';
+    if (val!==null && val!==undefined){
+      const ratio = val/mc.seuil;
+      cls2 = ratio>=1 ? 'ok' : ratio>=0.85 ? 'mid' : 'low';
+      txt = `${val.toFixed(2)} / ${mc.seuil} requis`;
+    }
+    return `<div class="match-row"><span>${MATIERE_LABELS[mc.m]}</span><span class="${cls2}">${txt}</span></div>`;
+  }).join('');
+
+  card.innerHTML = `
+    <div class="fc-top">
+      <div>
+        <p class="fc-title">${fil.nom}</p>
+        <p class="fc-sub">${fil.univ} · ${fil.ville}</p>
+      </div>
+      <div class="fc-score" style="background:${toneBg(tone)}; color:${toneFg(tone)}">${s.score}% · ${cls.label}</div>
+    </div>
+    <div class="tag-row">
+      <span class="tag">${fil.type}</span>
+      <span class="tag">${fil.domaine}</span>
+      <span class="tag">${fil.select}</span>
+      <span class="tag">Moy. seuil indicative : ${fil.moyenneMin}/20</span>
+    </div>
+    <details class="fc-detail">
+      <summary>Voir le détail de compatibilité</summary>
+      <div class="fc-detail-body">
+        <div class="deb"><strong>Débouchés :</strong> ${fil.deb}</div>
+        <div class="deb"><strong>Frais indicatifs :</strong> ${fil.frais}</div>
+        ${matchRows}
+      </div>
+    </details>
+  `;
+  return card;
+}
+
+/* ===================== RESTART ===================== */
+document.getElementById('btnRestart').addEventListener('click', ()=>{
+  state = {step:1, serie:null, general:{sec:'',pre:'',term:''}, matieres:{}, filters:{domaine:'Tous',ville:'Toutes',type:'Tous'}};
+  document.querySelectorAll('.serie-card').forEach(c=>c.classList.remove('selected'));
+  ['gen_sec','gen_pre','gen_term'].forEach(id=> document.getElementById(id).value='');
+  document.getElementById('resultsSection').classList.add('hidden');
+  document.querySelector('.notebook').classList.remove('hidden');
+  showStep(1);
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ===================== INIT ===================== */
+function init(){
+  document.getElementById('statFilieres').textContent = FILIERES.length;
+  document.getElementById('statEtabs').textContent = new Set(FILIERES.map(f=>f.univ)).size;
+  showStep(1);
+}
+init();
+</script>
+</body>
+</html>
